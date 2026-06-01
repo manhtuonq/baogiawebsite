@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Báo Giá Website M&A | Mạnh Tường Tech</title>
+<meta name="description" content="Báo giá thiết kế website chuyên ngành tư vấn kế toán, tài chính, huy động vốn & M&A. Chuẩn nghiệp, bảo mật, chuyển đổi cao."/>
+<meta property="og:title" content="Báo Giá Website M&A | Mạnh Tường Tech"/>
+<meta property="og:description" content="Website chuyên nghiệp cho lĩnh vực M&A, tài chính & huy động vốn. Bàn giao đúng tiến độ, cọc 3 giai đoạn."/>
+<meta property="og:image" content="assets/meta-hero.png"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="assets/meta-hero.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#070a0f;
+  --deep:#0b0f1a;
+  --dark:#0f1520;
+  --panel:#141c28;
+  --border:#1e2d44;
+  --border2:#253245;
+  --blue:#1a4aff;
+  --blue2:#2a5fff;
+  --blue3:#4d7fff;
+  --blue-glow:#1a4aff33;
+  --cyan:#00c6ff;
+  --cyan2:#38d9ff;
+  --steel:#5a7a99;
+  --mist:#8fa8c0;
+  --fog:#b8ccd8;
+  --white:#e8f0f6;
+  --pure:#ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+body.loading{overflow:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--blue)}
+
+/* PAGE LOADER */
+#page-loader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-orbit{
+  position:relative;width:140px;height:140px;
+}
+.loader-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid transparent;
+}
+.loader-ring.r1{
+  border-top-color:var(--cyan);border-right-color:rgba(0,198,255,0.2);
+  animation:spin 1.2s linear infinite;
+  box-shadow:0 0 24px rgba(0,198,255,0.35);
+}
+.loader-ring.r2{
+  inset:12px;border-bottom-color:var(--blue3);border-left-color:rgba(77,127,255,0.2);
+  animation:spin 1.8s linear infinite reverse;
+}
+.loader-ring.r3{
+  inset:24px;border-top-color:var(--blue);border-right-color:rgba(26,74,255,0.15);
+  animation:spin 2.4s linear infinite;
+}
+.loader-core{
+  position:absolute;inset:42px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,74,255,0.35),transparent 70%);
+  border:1px solid rgba(77,127,255,0.4);
+  display:flex;align-items:center;justify-content:center;
+}
+.loader-core::after{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 16px var(--cyan);
+  animation:pulseCore 1.5s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseCore{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+.loader-scan{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  pointer-events:none;
+}
+.loader-scan::after{
+  content:'';position:absolute;left:0;right:0;height:2px;top:0;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:loaderScan 2s linear infinite;
+}
+@keyframes loaderScan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.loader-title{
+  margin-top:36px;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,4vw,38px);font-weight:300;color:var(--pure);
+  letter-spacing:2px;text-align:center;
+  opacity:0;animation:loaderTextIn .8s .4s forwards;
+}
+.loader-title em{font-style:italic;color:var(--cyan2)}
+.loader-sub{
+  margin-top:10px;font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--steel);opacity:0;animation:loaderTextIn .8s .7s forwards;
+}
+.loader-bar{
+  width:160px;height:2px;background:var(--border);margin-top:28px;overflow:hidden;border-radius:2px;
+  opacity:0;animation:loaderTextIn .6s 1s forwards;
+}
+.loader-bar-fill{
+  height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));
+  animation:loaderProgress 2.2s .5s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes loaderTextIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes loaderProgress{to{width:100%}}
+
+/* CUSTOM CURSOR */
+#cursor{
+  position:fixed;width:8px;height:8px;background:var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,background .15s;
+}
+#cursor-ring{
+  position:fixed;width:32px;height:32px;border:1px solid rgba(0,198,255,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);
+  transition:all .08s linear;
+}
+
+/* PROGRESS */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--blue);
+  z-index:200;width:0%;transition:width .1s linear;
+  box-shadow:0 0 8px var(--blue);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 56px;
+  background:rgba(7,10,15,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:padding .4s;
+}
+nav.scrolled{padding:14px 56px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;
+  border:1.5px solid var(--blue3);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.logo-mark::after{
+  content:'MT';font-size:10px;font-weight:800;letter-spacing:1px;
+  color:var(--blue3);
+}
+.logo-text{
+  font-size:13px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--pure);line-height:1.2;
+}
+.logo-sub{font-size:9px;font-weight:400;letter-spacing:3px;color:var(--steel);display:block}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--mist);font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-btn{
+  background:transparent;color:var(--cyan);
+  border:1px solid var(--blue3);padding:9px 22px;
+  font-family:'Syne',sans-serif;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:pointer;transition:all .2s;
+}
+.nav-btn:hover{background:var(--blue);border-color:var(--blue);color:var(--pure);box-shadow:0 0 20px var(--blue-glow)}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;text-align:center;padding:120px 48px 80px;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(26,74,255,0.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(26,74,255,0.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 40%,transparent 100%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
+  background:linear-gradient(transparent,var(--black));
+  pointer-events:none;
+}
+/* Animated grid lines */
+.hero-scan{
+  position:absolute;top:0;left:0;right:0;
+  height:1px;background:rgba(0,198,255,0.5);
+  box-shadow:0 0 12px rgba(0,198,255,0.8);
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{from{top:0%}to{top:100%}}
+
+.hero-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,74,255,0.08) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+
+.hero-rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  transform:translate(-50%,-50%);animation:ringPulse 3s ease-out infinite;
+}
+.ring:nth-child(1){width:300px;height:300px;border-color:rgba(26,74,255,0.3);animation-delay:0s}
+.ring:nth-child(2){width:500px;height:500px;border-color:rgba(26,74,255,0.15);animation-delay:.5s}
+.ring:nth-child(3){width:700px;height:700px;border-color:rgba(26,74,255,0.07);animation-delay:1s}
+@keyframes ringPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(0.95)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);background:rgba(26,74,255,0.1);
+  color:var(--cyan2);padding:7px 18px;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  margin-bottom:32px;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,100px);
+  font-weight:300;line-height:1.0;
+  color:var(--pure);margin-bottom:8px;
+  opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero-title em{font-style:italic;color:var(--cyan2)}
+.hero-title2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,100px);
+  font-weight:300;line-height:1.0;
+  color:var(--blue3);margin-bottom:32px;font-style:italic;
+  opacity:0;animation:fadeUp .9s .65s forwards;
+}
+.hero-sub{
+  font-size:15px;font-weight:400;color:var(--mist);
+  max-width:560px;margin:0 auto 48px;line-height:1.9;
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s 1s forwards;
+}
+.btn-primary{
+  background:var(--blue);color:var(--pure);border:none;
+  padding:15px 40px;font-family:'Syne',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .25s;
+  box-shadow:0 0 24px rgba(26,74,255,0.4);
+}
+.btn-primary:hover{background:var(--blue2);box-shadow:0 0 40px rgba(26,74,255,0.6);transform:translateY(-2px)}
+.btn-ghost{
+  background:#fff;color:var(--fog);
+  border:1px solid var(--border2);
+  padding:15px 40px;font-family:'Syne',sans-serif;font-size:13px;
+  font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(0,198,255,0.1)}
+
+.hero-scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeUp 1s 1.3s forwards;
+}
+.scroll-mouse{
+  width:24px;height:38px;border:1.5px solid var(--steel);border-radius:12px;
+  position:relative;
+}
+.scroll-wheel{
+  width:3px;height:8px;background:var(--cyan);border-radius:2px;
+  position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  animation:wheel 2s infinite;
+}
+@keyframes wheel{0%{top:6px;opacity:1}100%{top:20px;opacity:0}}
+.scroll-txt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* PREVIEW SECTION */
+.preview-section{
+  padding:100px 56px;background:var(--deep);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  perspective:1000px;
+}
+.pricing-section.px-scene{perspective:1200px}
+.roadmap-section.px-scene{perspective:1000px}
+.sec-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);font-weight:700;margin-bottom:14px}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,50px);
+  font-weight:300;color:var(--pure);line-height:1.2;margin-bottom:16px;
+}
+.sec-sub{font-size:14px;color:var(--mist);line-height:1.8;max-width:500px;font-weight:400}
+
+.preview-wrap{
+  margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+}
+.preview-left .sec-sub{margin-bottom:32px}
+
+.upload-zone{
+  border:1px dashed var(--border2);background:rgba(26,74,255,0.03);
+  padding:56px 32px;text-align:center;cursor:pointer;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.upload-zone::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:2px;
+  background:var(--blue);transition:left .5s;
+}
+.upload-zone:hover::before{left:0}
+.upload-zone:hover{border-color:var(--blue3);background:rgba(26,74,255,0.06)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-ico{width:40px;height:40px;color:var(--blue3);margin:0 auto 14px}
+.upload-t{font-size:14px;font-weight:600;color:var(--fog);margin-bottom:6px}
+.upload-h{font-size:12px;color:var(--steel)}
+
+.screen-frame{display:none;position:relative}
+.screen-bar{height:28px;background:var(--panel);border:1px solid var(--border);border-bottom:none;display:flex;align-items:center;gap:6px;padding:0 12px}
+.d{width:9px;height:9px;border-radius:50%}
+.dr{background:#e05a5a}.dy{background:#e0c45a}.dg{background:#5ae075}
+.screen-img{width:100%;display:block;border:1px solid var(--border);max-height:380px;object-fit:cover}
+.screen-label{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(7,10,15,0.9);border:1px solid var(--border2);
+  padding:6px 14px;font-size:11px;color:var(--cyan);letter-spacing:1px;
+}
+
+.preview-note{
+  margin-top:24px;padding:20px 24px;
+  border-left:2px solid var(--blue);background:rgba(26,74,255,0.06);
+}
+.preview-note p{font-size:13px;color:var(--mist);line-height:1.7}
+
+/* LINE ANIMATION DIVIDER */
+.line-divider{
+  padding:0 56px;height:120px;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.line-svg{width:100%;height:80px}
+
+/* PRICING */
+.pricing-section{padding:100px 56px;background:var(--black);position:relative}
+.pricing-section::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+}
+.pricing-center{max-width:1140px;margin:0 auto}
+
+.price-gallery{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:12px;
+  margin-top:48px;margin-bottom:12px;
+}
+.price-gallery-main{
+  position:relative;border:1px solid var(--border);overflow:hidden;
+  aspect-ratio:16/9;background:var(--panel);
+}
+.price-gallery-main img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.price-gallery-main .gal-cap{
+  position:absolute;bottom:0;left:0;right:0;padding:16px 20px;
+  background:linear-gradient(transparent,rgba(7,10,15,0.95));
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);
+}
+.price-gallery-side{display:flex;flex-direction:column;gap:12px}
+.price-gallery-thumb{
+  flex:1;position:relative;border:1px solid var(--border);overflow:hidden;
+  background:var(--panel);min-height:0;
+}
+.price-gallery-thumb img{width:100%;height:100%;object-fit:cover;object-position:center}
+.price-gallery-thumb span{
+  position:absolute;bottom:10px;left:12px;font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--fog);
+  background:rgba(7,10,15,0.85);padding:4px 10px;border:1px solid var(--border2);
+}
+
+.pricing-block{
+  margin-top:24px;border:1px solid var(--border);
+  position:relative;overflow:hidden;background:var(--panel);
+}
+.pricing-glow{
+  position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:600px;height:240px;
+  background:radial-gradient(ellipse,rgba(26,74,255,0.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.pricing-top-bar{
+  padding:40px 48px;border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+}
+.p-pkg{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);font-weight:700;margin-bottom:10px}
+.p-name{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,40px);font-weight:300;
+  color:var(--pure);margin-bottom:12px;line-height:1.15;
+}
+.p-tagline{font-size:13px;color:var(--mist);line-height:1.8;max-width:480px}
+.p-price-box{
+  text-align:center;flex-shrink:0;position:relative;
+  padding:32px 40px;border:1px solid rgba(77,127,255,0.35);
+  background:linear-gradient(160deg,rgba(26,74,255,0.15),rgba(7,10,15,0.6));
+}
+.p-price-box::before{
+  content:'';position:absolute;inset:-1px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan),var(--blue));
+  z-index:0;opacity:.25;
+}
+.p-price-box>*{position:relative;z-index:1}
+.p-curr{font-size:10px;color:var(--cyan);letter-spacing:3px;font-weight:700;margin-bottom:6px}
+.p-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,64px);font-weight:300;color:var(--pure);line-height:1;
+  text-shadow:0 0 40px rgba(26,74,255,0.4);
+}
+.p-suf{font-size:11px;color:var(--steel);margin-top:8px;letter-spacing:1px}
+
+.pricing-main-grid{
+  border-bottom:1px solid var(--border);
+}
+.pricing-features-wrap{padding:32px 36px 36px}
+.pricing-feat-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--cyan);font-weight:700;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.pricing-feat-label::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+.feat-list{display:flex;flex-direction:column;gap:2px}
+.feat-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;
+  padding:18px 16px;border:1px solid transparent;
+  transition:all .25s;position:relative;
+}
+.feat-row:hover{
+  background:rgba(26,74,255,0.06);border-color:rgba(26,74,255,0.25);
+}
+.feat-row.primary{border-left:2px solid var(--blue);background:rgba(26,74,255,0.04)}
+.feat-num{
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;
+  color:rgba(77,127,255,0.35);line-height:1;min-width:32px;
+}
+.feat-row.primary .feat-num{color:var(--blue3)}
+.feat-body strong{
+  display:block;font-size:14px;color:var(--fog);font-weight:600;
+  margin-bottom:4px;letter-spacing:0.3px;
+}
+.feat-body span{font-size:12px;color:var(--steel);line-height:1.55}
+.feat-tag{
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;
+  padding:5px 10px;white-space:nowrap;align-self:center;
+}
+.feat-tag.included{background:rgba(26,74,255,0.2);color:var(--blue3);border:1px solid rgba(77,127,255,0.3)}
+.feat-tag.free{background:rgba(0,198,255,0.1);color:var(--cyan);border:1px solid rgba(0,198,255,0.25)}
+
+.pricing-footer{
+  padding:32px 48px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:24px;
+  background:rgba(0,0,0,0.25);
+}
+.p-timing{font-size:12px;color:var(--steel)}
+.p-timing strong{display:block;font-size:20px;color:var(--pure);font-weight:700;margin-top:4px}
+
+@media(max-width:1024px){
+  .price-gallery{grid-template-columns:1fr}
+  .price-gallery-side{flex-direction:row}
+  .price-gallery-thumb{aspect-ratio:16/9}
+}
+@media(max-width:768px){
+  .pricing-top-bar{grid-template-columns:1fr;padding:28px 24px}
+  .p-price-box{width:100%}
+  .pricing-features-wrap{padding:24px}
+  .pricing-footer{padding:24px}
+  .price-gallery-side{flex-direction:column}
+}
+
+/* PARALLAX (Crossian-style depth scroll) */
+.px-scene{
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+}
+.px-watermark{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Syne',sans-serif;
+  font-size:clamp(72px,14vw,220px);font-weight:800;
+  letter-spacing:-0.02em;line-height:0.9;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(77,127,255,0.12);
+  text-stroke:1px rgba(77,127,255,0.12);
+  opacity:.55;pointer-events:none;user-select:none;white-space:nowrap;
+  z-index:0;will-change:transform;
+}
+.px-watermark.fill{
+  -webkit-text-stroke:0;
+  color:rgba(26,74,255,0.04);
+  opacity:1;
+}
+.px-layer{position:relative;z-index:1;will-change:transform}
+.px-float{will-change:transform}
+.hero.px-scene .hero-content{z-index:2}
+.hero.px-scene .hero-rings,.hero.px-scene .hero-orb{z-index:0}
+.price-gallery .price-gallery-main,
+.price-gallery .price-gallery-thumb{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .px-watermark,.px-layer,.px-float,[data-parallax]{transform:none!important}
+}
+
+/* ROADMAP */
+.roadmap-section{padding:100px 56px;background:var(--deep)}
+.roadmap-section .sec-sub{margin-bottom:0}
+
+.roadmap-wrap{margin-top:72px;position:relative}
+/* vertical spine */
+.roadmap-spine{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:var(--border2);transform:translateX(-50%);
+}
+.roadmap-spine-fill{
+  position:absolute;left:50%;top:0;width:1px;height:0%;
+  background:var(--blue);
+  box-shadow:0 0 8px var(--blue);
+  transform:translateX(-50%);
+  transition:height 1.5s cubic-bezier(.16,1,.3,1);
+}
+
+.roadmap-steps{display:flex;flex-direction:column;gap:0}
+.rs{
+  display:grid;grid-template-columns:1fr 80px 1fr;
+  align-items:center;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .7s,transform .7s;
+  padding:32px 0;
+}
+.rs.visible{opacity:1;transform:translateY(0)}
+.rs-left{text-align:right;padding-right:40px}
+.rs-right{text-align:left;padding-left:40px}
+.rs-empty{} /* placeholder */
+
+.rs-node{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  position:relative;z-index:2;
+}
+.rs-dot{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--blue3);background:var(--black);
+  transition:all .4s;position:relative;
+}
+.rs.visible .rs-dot{background:var(--blue);box-shadow:0 0 16px var(--blue)}
+.rs-step-num{
+  font-size:10px;letter-spacing:2px;color:var(--blue3);
+  font-weight:700;text-transform:uppercase;margin-top:6px;white-space:nowrap;
+}
+
+.rs-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:28px 28px;transition:border-color .3s;
+}
+.rs.visible .rs-card{border-color:var(--border2)}
+.rs.visible .rs-card:hover{border-color:var(--blue3)}
+.rs-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:8px}
+.rs-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--pure);margin-bottom:10px;line-height:1.2}
+.rs-desc{font-size:13px;color:var(--mist);line-height:1.7}
+.rs-duration{
+  display:inline-block;margin-top:12px;padding:4px 12px;
+  border:1px solid var(--border2);color:var(--steel);
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+}
+
+/* PAYMENT STAGES */
+.payment-section{padding:100px 56px;background:var(--black)}
+.contact-section{padding:100px 56px;background:var(--deep);border-top:1px solid var(--border)}
+
+.stages-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:64px;position:relative;
+}
+/* horizontal connector line */
+.stages-row::before{
+  content:'';position:absolute;
+  top:50%;left:16.66%;right:16.66%;
+  height:1px;background:var(--border2);z-index:0;
+  transform:translateY(-50%);
+}
+.stage-fill-line{
+  position:absolute;top:50%;left:16.66%;width:0%;
+  height:1px;background:var(--blue);z-index:1;
+  box-shadow:0 0 8px var(--blue);
+  transform:translateY(-50%);
+  transition:width 1.5s 0.5s cubic-bezier(.16,1,.3,1);
+}
+
+.stg{
+  background:var(--panel);border:1px solid var(--border);
+  padding:40px 32px 36px;position:relative;
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s,transform .7s,border-color .3s;z-index:2;
+  border-radius:12px;
+  box-shadow:0 8px 32px rgba(26,74,255,0.06);
+}
+.stg.visible{opacity:1;transform:translateY(0)}
+.stg:hover{border-color:var(--blue3);box-shadow:0 16px 48px rgba(26,74,255,0.1)}
+
+.stg-top-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .8s cubic-bezier(.16,1,.3,1);
+}
+.stg.visible .stg-top-bar{transform:scaleX(1)}
+.stg:nth-child(2) .stg-top-bar{transition-delay:.2s}
+.stg:nth-child(3) .stg-top-bar{transition-delay:.4s}
+
+.stg-num-badge{
+  position:absolute;top:-1px;right:20px;
+  background:var(--blue);color:var(--pure);
+  font-size:10px;letter-spacing:2px;font-weight:700;
+  padding:4px 12px;text-transform:uppercase;
+}
+.stg-phase{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue3);font-weight:700;margin-bottom:8px}
+.stg-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:var(--pure);margin-bottom:16px}
+.stg-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;font-weight:300;color:var(--pure);line-height:1;margin-bottom:4px;
+}
+.stg-pct em{font-style:normal;font-size:28px;color:var(--blue3)}
+.stg-amount{font-size:13px;color:var(--cyan);font-weight:700;letter-spacing:.5px;margin-bottom:16px}
+.stg-desc{font-size:12px;color:var(--steel);line-height:1.7}
+
+/* SVG Line Animation (decorative) */
+.flow-section{
+  padding:60px 56px;background:var(--deep);
+  border-top:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.flow-svg{width:100%;height:140px}
+.flow-path{
+  fill:none;stroke:var(--blue);stroke-width:1.5;
+  stroke-dasharray:2000;stroke-dashoffset:2000;
+  transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1);
+  filter:drop-shadow(0 0 4px var(--blue));
+}
+.flow-path.animated{stroke-dashoffset:0}
+.flow-path2{
+  fill:none;stroke:var(--cyan);stroke-width:.8;opacity:.5;
+  stroke-dasharray:2000;stroke-dashoffset:2000;
+  transition:stroke-dashoffset 2.5s .3s cubic-bezier(.16,1,.3,1);
+}
+.flow-path2.animated{stroke-dashoffset:0}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;margin-top:60px;align-items:start}
+
+.c-info-item{display:flex;gap:16px;margin-bottom:28px;align-items:flex-start}
+.c-ico{width:18px;height:18px;color:var(--blue3);flex-shrink:0;margin-top:3px}
+.c-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:4px}
+.c-val{font-size:14px;color:var(--fog)}
+
+.commitment{
+  margin-top:40px;padding:28px;
+  border:1px solid var(--border);border-left:2px solid var(--blue);
+  background:rgba(26,74,255,0.05);
+}
+.commitment p:first-child{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue3);font-weight:700;margin-bottom:10px}
+.commitment blockquote{
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;
+  color:var(--fog);line-height:1.6;margin-bottom:10px;
+}
+.commitment cite{font-size:11px;color:var(--cyan);letter-spacing:1px}
+
+.form-label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:8px}
+.form-group{margin-bottom:20px}
+.form-input,.form-textarea,.form-select{
+  width:100%;border:1px solid var(--border);
+  background:var(--panel);padding:13px 16px;
+  font-family:'Syne',sans-serif;font-size:13px;
+  color:var(--fog);outline:none;
+  transition:border-color .2s,background .2s;
+  appearance:none;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  border-color:var(--blue);background:rgba(26,74,255,0.05);
+  box-shadow:0 0 0 1px rgba(26,74,255,0.3);
+}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--steel);font-size:13px}
+.form-textarea{resize:vertical;min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-select option{background:var(--panel);color:var(--fog)}
+.form-submit{
+  width:100%;background:var(--blue);color:var(--pure);border:none;
+  padding:16px 32px;font-family:'Syne',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  box-shadow:0 0 28px rgba(26,74,255,0.3);
+}
+.form-submit:hover{background:var(--blue2);box-shadow:0 0 48px rgba(26,74,255,0.5)}
+
+/* FOOTER */
+footer{
+  background:var(--black);padding:40px 56px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:20px;
+}
+.f-copy{font-size:12px;color:var(--steel)}
+.f-links{display:flex;gap:24px}
+.f-links a{font-size:12px;color:var(--steel);text-decoration:none;letter-spacing:.5px;transition:color .2s}
+.f-links a:hover{color:var(--cyan)}
+
+/* STICKY CTA */
+.sticky{
+  position:fixed;bottom:28px;right:28px;z-index:90;
+  background:var(--blue);color:var(--pure);
+  padding:12px 22px;font-family:'Syne',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 32px rgba(26,74,255,0.5);
+  transform:translateY(100px);opacity:0;
+  transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .4s,background .2s;
+}
+.sticky.show{transform:translateY(0);opacity:1}
+.sticky:hover{background:var(--blue2)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:90px;right:28px;
+  background:var(--panel);color:var(--fog);
+  padding:14px 20px;font-size:13px;
+  border-left:3px solid var(--blue);border:1px solid var(--border);
+  z-index:300;transform:translateX(200px);opacity:0;
+  transition:all .4s cubic-bezier(.16,1,.3,1);letter-spacing:.3px;
+  box-shadow:0 12px 40px rgba(26,74,255,0.15);
+}
+.toast.show{transform:translateX(0);opacity:1}
+
+/* REVEAL */
+.reveal,.reveal-l,.reveal-r,.reveal-s{
+  opacity:0;transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);
+}
+.reveal{transform:translateY(36px)}
+.reveal-l{transform:translateX(-40px)}
+.reveal-r{transform:translateX(40px)}
+.reveal-s{transform:scale(.94)}
+.reveal.v,.reveal-l.v,.reveal-r.v,.reveal-s.v{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:18px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  .preview-section,.pricing-section,.roadmap-section,.payment-section,.flow-section,.contact-section{padding:72px 24px}
+  .preview-wrap{grid-template-columns:1fr}
+  .pricing-top-bar{padding:36px 28px;grid-template-columns:1fr}
+  .p-price-box{text-align:left}
+  .pricing-features{padding:36px 28px}
+  .pf-grid{grid-template-columns:1fr}
+  .pricing-footer{padding:28px}
+  .stages-row{grid-template-columns:1fr;gap:16px}
+  .stages-row::before{display:none}
+  .stage-fill-line{display:none}
+  .roadmap-spine,.roadmap-spine-fill{display:none}
+  .rs{grid-template-columns:1fr;gap:8px}
+  .rs-left,.rs-right{text-align:left;padding:0}
+  .rs-node{flex-direction:row}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  footer{padding:32px 24px;flex-direction:column}
+  .line-divider{padding:0 24px}
+}
+@media(max-width:640px){
+  .hero{padding:100px 24px 80px}
+  .form-row{grid-template-columns:1fr}
+  .sticky{bottom:16px;right:16px}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="page-loader" aria-live="polite">
+  <div class="loader-orbit">
+    <div class="loader-scan"></div>
+    <div class="loader-ring r1"></div>
+    <div class="loader-ring r2"></div>
+    <div class="loader-ring r3"></div>
+    <div class="loader-core"></div>
+  </div>
+  <p class="loader-title">Chào Mừng <em>Thế Dương</em></p>
+  <p class="loader-sub">Mạnh Tường · Tech</p>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="progress"></div>
+<div class="toast" id="toast">✓ Yêu cầu đã được gửi thành công!</div>
+<a href="#contact" class="sticky" id="sticky">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 11a19.72 19.72 0 01-3.07-8.67A2 2 0 012.86 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  Nhận Báo Giá
+</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark"></div>
+    <div>
+      <span class="logo-text">Mạnh Tường</span>
+      <span class="logo-sub">Tech Agency</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#preview">Mẫu</a></li>
+    <li><a href="#pricing">Báo Giá</a></li>
+    <li><a href="#roadmap">Lộ Trình</a></li>
+    <li><a href="#payment">Thanh Toán</a></li>
+    <li><a href="#contact">Liên Hệ</a></li>
+  </ul>
+  <button class="nav-btn" onclick="goto('contact')">Tư Vấn Ngay</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero px-scene" id="home">
+  <div class="px-watermark fill" data-parallax="-0.06" aria-hidden="true">M&amp;A</div>
+  <div class="hero-grid" data-parallax="0.03"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-orb" data-parallax="0.08"></div>
+  <div class="hero-rings" data-parallax="0.05">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="hero-content px-layer">
+    <div class="hero-chip px-float" data-parallax="-0.04"><span class="chip-dot"></span> Báo Giá Website Chuyên Nghiệp · 2025</div>
+    <h1 class="hero-title px-float" data-parallax="-0.08">Website M&amp;A</h1>
+    <p class="hero-title2 px-float" data-parallax="-0.1">Tư vấn Tài chính</p>
+    <p class="hero-sub px-float" data-parallax="-0.06">Bảng báo giá thiết kế website chuyên ngành <strong style="color:var(--fog)">tư vấn kế toán, tài chính, huy động vốn &amp; M&A</strong> — Thế Dương. Giao diện đẳng cấp, bảo mật cao, chuyển đổi tối ưu.</p>
+    <div class="hero-actions px-float" data-parallax="-0.05">
+      <a href="#pricing" class="btn-primary">Xem Báo Giá Chi Tiết</a>
+      <a href="#roadmap" class="btn-ghost">Lộ Trình Dự Án</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="scroll-txt">Cuộn để xem</span>
+  </div>
+</section>
+
+<!-- FLOW LINE 1 -->
+<div class="line-divider">
+  <svg class="line-svg" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="flow-path" id="fp1" d="M0,40 C100,10 200,70 300,40 C400,10 500,70 600,40 C700,10 800,70 900,40 C1000,10 1100,70 1200,40"/>
+    <path class="flow-path2" id="fp1b" d="M0,50 C120,20 240,80 360,50 C480,20 600,80 720,50 C840,20 960,80 1080,50 C1140,35 1170,42 1200,50"/>
+    <circle r="4" fill="var(--cyan)" style="filter:drop-shadow(0 0 6px var(--cyan))">
+      <animateMotion dur="4s" repeatCount="indefinite">
+        <mpath href="#fp1"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="var(--blue3)" opacity=".7">
+      <animateMotion dur="6s" repeatCount="indefinite" begin="2s">
+        <mpath href="#fp1b"/>
+      </animateMotion>
+    </circle>
+  </svg>
+</div>
+
+<!-- PREVIEW -->
+<section class="preview-section px-scene" id="preview">
+  <div class="px-watermark" data-parallax="0.1" aria-hidden="true">MẪU</div>
+  <div style="max-width:1080px;margin:0 auto" class="px-layer">
+    <div class="reveal px-float" data-parallax="-0.05">
+      <p class="sec-label">Giao Diện Tham Khảo</p>
+      <h2 class="sec-title">Website mẫu<br>khách hàng chọn</h2>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-left reveal-l">
+        <p class="sec-sub">Phong cách <strong style="color:var(--fog)">dark luxury</strong> — nền đen, tòa nhà 3D xanh navy, typography tinh tế. Phù hợp lĩnh vực tài chính, M&amp;A và đầu tư cao cấp.</p>
+        <br/>
+        <p class="sec-sub">Chúng tôi sẽ thiết kế vượt cả kỳ vọng, phù hợp với thương hiệu và đặc thù ngành của Thế Dương.</p>
+        <div class="preview-note">
+          <p><strong style="color:var(--blue3);font-size:11px;letter-spacing:1.5px;text-transform:uppercase">Tải ảnh mẫu khác →</strong></p>
+          <p>Bạn có thể tải thêm website tham khảo để chúng tôi hiểu rõ hơn phong cách mong muốn.</p>
+        </div>
+      </div>
+      <div class="preview-right reveal-r px-float" data-parallax="0.08">
+        <!-- Pre-loaded reference image -->
+        <div class="screen-frame" id="screenFrame" style="display:block">
+          <div class="screen-bar"><span class="d dr"></span><span class="d dy"></span><span class="d dg"></span></div>
+          <img class="screen-img" id="screenImg" src="assets/meta-hero.png" alt="Giao diện tham khảo Thế Dương" onerror="this.src='preview-ma-website.png'"/>
+          <div class="screen-label">Giao diện tham khảo</div>
+        </div>
+        <div class="upload-zone" id="uploadZone" style="margin-top:16px">
+          <input type="file" id="fileIn" accept="image/*"/>
+          <svg class="upload-ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="6" width="34" height="26" rx="2"/>
+            <path d="M3,23 l9-9 7,7 6-5 12,9"/>
+            <circle cx="28" cy="15" r="3"/>
+          </svg>
+          <p class="upload-t">Tải lên mẫu khác</p>
+          <p class="upload-h">PNG, JPG – kéo thả hoặc click</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section px-scene" id="pricing">
+  <div class="px-watermark fill" data-parallax="0.07" aria-hidden="true">GIÁ</div>
+  <div class="pricing-center px-layer">
+    <div class="reveal px-float" data-parallax="-0.04">
+      <p class="sec-label">Bảng Báo Giá</p>
+      <h2 class="sec-title">Gói Website<br>Business Chuyên Nghiệp</h2>
+      <p class="sec-sub" style="margin-top:12px">Báo giá dành riêng cho <strong style="color:var(--fog)">Thế Dương</strong> — tư vấn kế toán · tài chính · huy động vốn · M&amp;A</p>
+    </div>
+
+    <div class="price-gallery reveal">
+      <div class="price-gallery-main px-float" data-parallax="0.06">
+        <img src="assets/meta-hero.png" alt="Hero website Thế Dương" onerror="this.src='preview-ma-website.png'"/>
+        <div class="gal-cap">Giao diện hero · Thế Dương</div>
+      </div>
+      <div class="price-gallery-side">
+        <div class="price-gallery-thumb px-float" data-parallax="0.12">
+          <img src="assets/gallery-2.png" alt="Hiệu ứng loading công nghệ"/>
+          <span>Loading · Tech</span>
+        </div>
+        <div class="price-gallery-thumb px-float" data-parallax="0.18">
+          <img src="assets/gallery-3.png" alt="Giao diện product section"/>
+          <span>Product UI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-block reveal-s px-float" data-parallax="-0.03">
+      <div class="pricing-glow"></div>
+      <div class="pricing-top-bar">
+        <div>
+          <p class="p-pkg">Gói M&amp;A · Tài Chính · Đầu Tư</p>
+          <h3 class="p-name">Website Doanh Nghiệp<br>Tư Vấn Tài Chính &amp; M&amp;A</h3>
+          <p class="p-tagline">Thiết kế theo mẫu khách chọn, tích hợp form B2B, SSL, SEO — bàn giao 10–15 ngày làm việc.</p>
+        </div>
+        <div class="p-price-box">
+          <p class="p-curr">VNĐ · Trọn gói</p>
+          <p class="p-num">6.990.000</p>
+          <p class="p-suf">Thanh toán 30 · 30 · 40</p>
+        </div>
+      </div>
+
+      <div class="pricing-main-grid">
+        <div class="pricing-features-wrap">
+          <p class="pricing-feat-label">Tính năng chính trong gói</p>
+          <div class="feat-list">
+            <div class="feat-row primary">
+              <span class="feat-num">01</span>
+              <div class="feat-body">
+                <strong>Trang Liên hệ &amp; Form tư vấn</strong>
+                <span>Form B2B, Google Maps, thông tin chi nhánh — thu lead tự động</span>
+              </div>
+              <span class="feat-tag included">Trọn gói</span>
+            </div>
+            <div class="feat-row primary">
+              <span class="feat-num">02</span>
+              <div class="feat-body">
+                <strong>Responsive đa thiết bị</strong>
+                <span>Mobile, tablet, desktop — chuẩn corporate</span>
+              </div>
+              <span class="feat-tag included">Trọn gói</span>
+            </div>
+            <div class="feat-row primary">
+              <span class="feat-num">03</span>
+              <div class="feat-body">
+                <strong>SSL &amp; Bảo mật cơ bản</strong>
+                <span>HTTPS toàn trang, form anti-spam</span>
+              </div>
+              <span class="feat-tag free">Miễn phí</span>
+            </div>
+            <div class="feat-row primary">
+              <span class="feat-num">04</span>
+              <div class="feat-body">
+                <strong>SEO On-page cơ bản</strong>
+                <span>Meta, schema, sitemap, tốc độ tải tối ưu</span>
+              </div>
+              <span class="feat-tag included">Trọn gói</span>
+            </div>
+            <div class="feat-row">
+              <span class="feat-num">05</span>
+              <div class="feat-body">
+                <strong>Form thu lead &amp; Facebook Pixel</strong>
+                <span>Tích hợp email, Meta CAPI — sẵn sàng quảng cáo</span>
+              </div>
+              <span class="feat-tag included">Trọn gói</span>
+            </div>
+            <div class="feat-row">
+              <span class="feat-num">06</span>
+              <div class="feat-body">
+                <strong>Google Analytics 4 &amp; Bảo hành</strong>
+                <span>Đo lường chuyển đổi · Hỗ trợ kỹ thuật 30 ngày</span>
+              </div>
+              <span class="feat-tag included">Trọn gói</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-footer">
+        <div class="p-timing">
+          <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);font-weight:700">Thời gian thực hiện</span>
+          <strong>10 – 15 ngày làm việc</strong>
+        </div>
+        <a href="#contact" class="btn-primary" style="padding:16px 48px;font-size:13px">Đặt Hàng Ngay →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW LINE 2 -->
+<div class="flow-section" id="flowSection">
+  <svg class="flow-svg" viewBox="0 0 1200 140" xmlns="http://www.w3.org/2000/svg">
+    <path class="flow-path" id="fp2"
+      d="M0,70 C50,20 100,120 200,70 C300,20 350,120 500,70 C620,30 680,110 800,70 C900,40 950,100 1050,70 C1120,50 1160,80 1200,70"/>
+    <path class="flow-path2" id="fp2b"
+      d="M0,90 C80,40 160,130 280,90 C380,55 440,115 560,90 C660,65 720,115 840,90 C940,65 1020,115 1200,90"/>
+    <!-- Nodes -->
+    <g fill="var(--border2)" stroke="var(--blue)" stroke-width="1">
+      <circle cx="200" cy="70" r="5" class="flow-node"/>
+      <circle cx="500" cy="70" r="5" class="flow-node"/>
+      <circle cx="800" cy="70" r="5" class="flow-node"/>
+      <circle cx="1050" cy="70" r="5" class="flow-node"/>
+    </g>
+    <circle r="5" fill="var(--cyan)" style="filter:drop-shadow(0 0 8px var(--cyan))">
+      <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#fp2"/></animateMotion>
+    </circle>
+    <circle r="3" fill="var(--blue3)">
+      <animateMotion dur="7s" repeatCount="indefinite" begin="1.5s"><mpath href="#fp2b"/></animateMotion>
+    </circle>
+    <circle r="2" fill="var(--pure)" opacity=".5">
+      <animateMotion dur="3.5s" repeatCount="indefinite" begin=".8s"><mpath href="#fp2"/></animateMotion>
+    </circle>
+  </svg>
+  <!-- Labels -->
+  <div style="display:flex;justify-content:space-around;margin-top:-20px;flex-wrap:wrap;gap:8px">
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel)">Ký kết</span>
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel)">Thiết kế</span>
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel)">Lập trình</span>
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel)">Bàn giao</span>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section class="roadmap-section px-scene" id="roadmap">
+  <div class="px-watermark" data-parallax="0.09" aria-hidden="true">ROADMAP</div>
+  <div style="max-width:1080px;margin:0 auto" class="px-layer">
+    <div class="reveal px-float" data-parallax="-0.05" style="text-align:center;margin-bottom:0">
+      <p class="sec-label" style="text-align:center">Lộ Trình Dự Án</p>
+      <h2 class="sec-title" style="text-align:center">5 giai đoạn xây dựng<br>website M&amp;A chuyên nghiệp</h2>
+    </div>
+    <div class="roadmap-wrap">
+      <div class="roadmap-spine"></div>
+      <div class="roadmap-spine-fill" id="spineFill"></div>
+      <div class="roadmap-steps">
+
+        <!-- Step 1 - left -->
+        <div class="rs" id="rs1">
+          <div class="rs-left">
+            <div class="rs-card">
+              <p class="rs-tag">Giai Đoạn 01</p>
+              <h3 class="rs-title">Khảo sát & Chiến lược</h3>
+              <p class="rs-desc">Tư vấn chuyên sâu về mục tiêu kinh doanh, đối tượng nhà đầu tư, đối thủ cạnh tranh trong lĩnh vực M&A và tài chính. Xác định sitemap và cấu trúc nội dung.</p>
+              <span class="rs-duration">1–2 ngày</span>
+            </div>
+          </div>
+          <div class="rs-node"><div class="rs-dot"></div><span class="rs-step-num">01</span></div>
+          <div class="rs-empty"></div>
+        </div>
+
+        <!-- Step 2 - right -->
+        <div class="rs" id="rs2">
+          <div class="rs-empty"></div>
+          <div class="rs-node"><div class="rs-dot"></div><span class="rs-step-num">02</span></div>
+          <div class="rs-right">
+            <div class="rs-card">
+              <p class="rs-tag">Giai Đoạn 02</p>
+              <h3 class="rs-title">Wireframe & UI Design</h3>
+              <p class="rs-desc">Thiết kế wireframe toàn trang, sau đó thiết kế giao diện UI nền sáng, accent xanh công nghệ theo mẫu đã chọn. Trình bày và chỉnh sửa đến khi bạn ưng ý hoàn toàn.</p>
+              <span class="rs-duration">3–4 ngày</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 - left -->
+        <div class="rs" id="rs3">
+          <div class="rs-left">
+            <div class="rs-card">
+              <p class="rs-tag">Giai Đoạn 03</p>
+              <h3 class="rs-title">Lập Trình & Tích Hợp</h3>
+              <p class="rs-desc">Code responsive hoàn chỉnh, tích hợp SSL, form lead, Facebook Pixel, Google Analytics 4, schema tổ chức tài chính. Kiểm thử đa thiết bị, đa trình duyệt.</p>
+              <span class="rs-duration">4–5 ngày</span>
+            </div>
+          </div>
+          <div class="rs-node"><div class="rs-dot"></div><span class="rs-step-num">03</span></div>
+          <div class="rs-empty"></div>
+        </div>
+
+        <!-- Step 4 - right -->
+        <div class="rs" id="rs4">
+          <div class="rs-empty"></div>
+          <div class="rs-node"><div class="rs-dot"></div><span class="rs-step-num">04</span></div>
+          <div class="rs-right">
+            <div class="rs-card">
+              <p class="rs-tag">Giai Đoạn 04</p>
+              <h3 class="rs-title">Nội Dung & SEO</h3>
+              <p class="rs-desc">Tối ưu toàn bộ nội dung theo SEO ngành tài chính-M&A, cấu hình meta tags, schema, sitemap.xml, robots.txt. Đảm bảo Google có thể index và rank tốt.</p>
+              <span class="rs-duration">2–3 ngày</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 - left -->
+        <div class="rs" id="rs5">
+          <div class="rs-left">
+            <div class="rs-card">
+              <p class="rs-tag">Giai Đoạn 05</p>
+              <h3 class="rs-title">Deploy & Bàn Giao</h3>
+              <p class="rs-desc">Deploy lên hosting/server, kiểm tra toàn diện lần cuối, bàn giao mã nguồn, tài khoản quản trị, hướng dẫn sử dụng. Hỗ trợ kỹ thuật 30 ngày sau nghiệm thu.</p>
+              <span class="rs-duration">1–2 ngày</span>
+            </div>
+          </div>
+          <div class="rs-node"><div class="rs-dot"></div><span class="rs-step-num">05</span></div>
+          <div class="rs-empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <div style="max-width:1080px;margin:0 auto">
+    <div class="reveal" style="text-align:center">
+      <p class="sec-label" style="text-align:center">Thanh Toán</p>
+      <h2 class="sec-title" style="text-align:center">Lộ trình<br>3 giai đoạn</h2>
+      <p class="sec-sub" style="text-align:center;margin:0 auto;max-width:520px">Thanh toán theo tiến độ — bạn chỉ chuyển tiền khi đã hài lòng với kết quả từng giai đoạn.</p>
+    </div>
+    <div class="stages-row" id="stagesRow">
+      <div class="stage-fill-line" id="stageFill"></div>
+
+      <div class="stg" id="stg1" style="transition-delay:.1s">
+        <div class="stg-top-bar"></div>
+        <span class="stg-num-badge">Giai đoạn 01</span>
+        <p class="stg-phase">Khởi Động</p>
+        <h3 class="stg-title">Cọc ký hợp đồng</h3>
+        <p class="stg-pct">30<em>%</em></p>
+        <p class="stg-amount">≈ 2.097.000 VNĐ</p>
+        <p class="stg-desc">Thanh toán khi ký hợp đồng. Chúng tôi bắt đầu khảo sát, lên chiến lược và thiết kế wireframe trong vòng 48 giờ.</p>
+      </div>
+
+      <div class="stg" id="stg2" style="transition-delay:.25s">
+        <div class="stg-top-bar"></div>
+        <span class="stg-num-badge">Giai đoạn 02</span>
+        <p class="stg-phase">Phát Triển</p>
+        <h3 class="stg-title">Nghiệm thu thiết kế</h3>
+        <p class="stg-pct">30<em>%</em></p>
+        <p class="stg-amount">≈ 2.097.000 VNĐ</p>
+        <p class="stg-desc">Thanh toán sau khi bạn duyệt UI design. Chúng tôi tiến hành lập trình và tích hợp toàn bộ tính năng.</p>
+      </div>
+
+      <div class="stg" id="stg3" style="transition-delay:.4s">
+        <div class="stg-top-bar"></div>
+        <span class="stg-num-badge">Giai đoạn 03</span>
+        <p class="stg-phase">Hoàn Tất</p>
+        <h3 class="stg-title">Bàn giao website live</h3>
+        <p class="stg-pct">40<em>%</em></p>
+        <p class="stg-amount">≈ 2.796.000 VNĐ</p>
+        <p class="stg-desc">Thanh toán sau nghiệm thu, website đã live. Bàn giao toàn bộ mã nguồn, tài khoản và tài liệu vận hành.</p>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="reveal" style="text-align:center;margin-top:48px;padding:32px;border:1px solid var(--border);background:var(--panel)">
+      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);margin-bottom:10px">Tổng Giá Trị Hợp Đồng</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,64px);font-weight:300;color:var(--pure)">6.990.000 <span style="font-size:20px;color:var(--blue3)">VNĐ</span></p>
+      <p style="font-size:12px;color:var(--steel);margin-top:8px;letter-spacing:1px">Đã bao gồm thiết kế, lập trình, tích hợp & bàn giao</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div style="max-width:1080px;margin:0 auto">
+    <div class="reveal">
+      <p class="sec-label">Liên Hệ</p>
+      <h2 class="sec-title">Bắt đầu dự án<br>website của bạn</h2>
+      <p class="sec-sub">Điền thông tin — chúng tôi phản hồi trong 2 giờ làm việc.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-info-item reveal d1">
+          <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 11a19.72 19.72 0 01-3.07-8.67A2 2 0 012.86 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <div><p class="c-label">Hotline</p><p class="c-val"><a href="tel:0703098480" style="color:inherit;text-decoration:none">0703 098 480</a></p></div>
+        </div>
+        <div class="c-info-item reveal d2">
+          <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div><p class="c-label">Email</p><p class="c-val">hello@manhtuongtech.vn</p></div>
+        </div>
+        <div class="c-info-item reveal d3">
+          <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><p class="c-label">Địa Chỉ</p><p class="c-val">TP. Hồ Chí Minh</p></div>
+        </div>
+        <div class="commitment reveal d4">
+          <p>Cam Kết Của Chúng Tôi</p>
+          <blockquote>"Nếu bạn không hài lòng sau giai đoạn 1, chúng tôi hoàn tiền 100% không điều kiện."</blockquote>
+          <cite>— Mạnh Tường Tech</cite>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Họ &amp; Tên *</label>
+            <input type="text" class="form-input" placeholder="Nguyễn Văn A" id="fn"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Điện Thoại *</label>
+            <input type="tel" class="form-input" placeholder="0703 098 480" id="fp"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Doanh Nghiệp</label>
+          <input type="email" class="form-input" placeholder="email@theduong.vn" id="fe"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dịch vụ cần website</label>
+          <select class="form-select" id="fs">
+            <option value="">Chọn dịch vụ chính</option>
+            <option>Tư vấn kế toán &amp; thuế</option>
+            <option>Dịch vụ tài chính doanh nghiệp</option>
+            <option>Huy động vốn &amp; IPO</option>
+            <option>M&A – Mua bán &amp; Sáp nhập</option>
+            <option>Tổng hợp nhiều dịch vụ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Yêu cầu đặc biệt</label>
+          <textarea class="form-textarea" placeholder="Tính năng đặc biệt? Đối tượng khách hàng? Cạnh tranh với ai? Tone thương hiệu?..." id="fm"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website tham khảo (nếu có)</label>
+          <input type="url" class="form-input" placeholder="https://..." id="fr"/>
+        </div>
+        <button class="form-submit" onclick="doSubmit()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Gửi Yêu Cầu Báo Giá
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p style="font-size:14px;font-weight:700;color:var(--fog);letter-spacing:1px;margin-bottom:4px">Mạnh Tường Tech</p>
+    <p class="f-copy">© 2025 · Thiết kế website chuyên nghiệp tại TP. HCM</p>
+  </div>
+  <div class="f-links">
+    <a href="#">Chính sách</a>
+    <a href="#">Điều khoản</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</footer>
+
+<script>
+// LOADER → scroll to pricing
+(function initLoader(){
+  const loader = document.getElementById('page-loader');
+  const pricing = document.getElementById('pricing');
+  const LOADER_MS = 2800;
+
+  function scrollToPricing(){
+    if(!pricing) return;
+    const top = pricing.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function finishLoader(){
+    loader.classList.add('hide');
+    document.body.classList.remove('loading');
+    setTimeout(scrollToPricing, 400);
+  }
+
+  window.addEventListener('load', () => setTimeout(finishLoader, LOADER_MS));
+  setTimeout(() => {
+    if(!loader.classList.contains('hide')) finishLoader();
+  }, LOADER_MS + 1500);
+})();
+
+// CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+if(cur && ring){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+  animRing();
+  document.querySelectorAll('a,button,.feat-row,.stg,.rs-card,.upload-zone,.nav-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';cur.style.background='var(--blue3)'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';cur.style.background='var(--cyan)'});
+  });
+}
+
+// PROGRESS
+const prog = document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  prog.style.width=p+'%';
+});
+
+// NAV + STICKY
+const nav=document.getElementById('nav');
+const sticky=document.getElementById('sticky');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+  sticky.classList.toggle('show',window.scrollY>500);
+});
+
+// REVEAL
+const allReveal=document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s');
+const ioR=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');ioR.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+allReveal.forEach(el=>ioR.observe(el));
+
+// ROADMAP STEPS
+const steps=document.querySelectorAll('.rs');
+const ioSteps=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ioSteps.unobserve(e.target)}});
+},{threshold:.2});
+steps.forEach(s=>ioSteps.observe(s));
+
+// SPINE FILL
+const spine=document.getElementById('spineFill');
+const roadmapWrap=document.querySelector('.roadmap-wrap');
+const ioSpine=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){spine.style.height='100%'}});
+},{threshold:.1});
+if(roadmapWrap)ioSpine.observe(roadmapWrap);
+
+// STAGE BARS + FILL LINE
+const stagesRow=document.getElementById('stagesRow');
+const stageFill=document.getElementById('stageFill');
+const ioStg=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.stg').forEach(s=>s.classList.add('visible'));
+      if(stageFill)setTimeout(()=>{stageFill.style.width='66.66%'},400);
+    }
+  });
+},{threshold:.2});
+if(stagesRow)ioStg.observe(stagesRow);
+
+// FLOW LINE ANIMATION
+function animateFlowLines(){
+  document.querySelectorAll('.flow-path,.flow-path2').forEach(p=>p.classList.add('animated'));
+}
+const flowSec=document.getElementById('flowSection');
+const lineDivider=document.querySelector('.line-divider');
+const ioFlow=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) animateFlowLines()});
+},{threshold:.2});
+if(flowSec) ioFlow.observe(flowSec);
+if(lineDivider) ioFlow.observe(lineDivider);
+
+// 3D PARALLAX SCROLL (kiểu Crossian — lớp chữ & khối trôi nhẹ theo độ sâu)
+(function initParallax(){
+  const els = document.querySelectorAll('[data-parallax]');
+  if(!els.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+
+  let tick = false;
+  const vh = () => window.innerHeight;
+
+  function update(){
+    const mid = vh() * 0.5;
+    els.forEach(el => {
+      const speed = parseFloat(el.dataset.parallax) || 0.08;
+      const rect = el.getBoundingClientRect();
+      const elMid = rect.top + rect.height * 0.5;
+      const dist = (elMid - mid) / vh();
+      const y = dist * speed * 120;
+      const z = Math.abs(speed) * 40;
+      const rot = dist * speed * 4;
+      if(el.classList.contains('hero-orb')){
+        el.style.transform = `translate(-50%, calc(-50% + ${y.toFixed(2)}px))`;
+      } else if(el.classList.contains('hero-rings')){
+        el.style.transform = `translate(calc(-50% + 0px), calc(-50% + ${y.toFixed(2)}px))`;
+      } else if(el.classList.contains('px-watermark')){
+        el.style.transform = `translate(calc(-50% + 0px), calc(-50% + ${y.toFixed(2)}px))`;
+      } else {
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, ${z.toFixed(0)}px) rotateX(${rot.toFixed(2)}deg)`;
+      }
+    });
+    tick = false;
+  }
+
+  function onScroll(){
+    if(!tick){ tick = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+
+// FILE UPLOAD
+const fileIn=document.getElementById('fileIn');
+const screenImg=document.getElementById('screenImg');
+fileIn.addEventListener('change',e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{screenImg.src=ev.target.result;};
+  r.readAsDataURL(f);
+});
+const uz=document.getElementById('uploadZone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.style.borderColor='var(--blue)'});
+uz.addEventListener('dragleave',()=>{uz.style.borderColor=''});
+uz.addEventListener('drop',e=>{
+  e.preventDefault();
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image/')){
+    const r=new FileReader();
+    r.onload=ev=>{screenImg.src=ev.target.result;};
+    r.readAsDataURL(f);
+  }
+});
+
+// SUBMIT
+function doSubmit(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  if(!n||!p){alert('Vui lòng nhập họ tên và số điện thoại.');return}
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4000);
+  ['fn','fp','fe','fs','fm','fr'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+}
+
+// SMOOTH SCROLL
+function goto(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
